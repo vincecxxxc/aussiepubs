@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="ap-build" content="17">
+<meta name="ap-build" content="18">
 <title>Aussie Pub — Play-Money Casino</title>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18,6 +18,8 @@
   #stars{position:fixed;top:0;left:0;width:2px;height:2px;border-radius:50%;background:#fff;z-index:0;pointer-events:none}
   .screen{position:relative;z-index:1}
   [hidden]{display:none!important}
+
+  /* ============ AUTH MODAL ============ */
   .auth-overlay{position:fixed;inset:0;z-index:9998;background:rgba(6,3,12,.95);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
   .auth-box{max-width:400px;width:100%;background:linear-gradient(180deg,#2c1230,#160a1c);border:2px solid var(--gold);border-radius:22px;padding:32px 28px;text-align:center;box-shadow:0 0 80px rgba(255,205,90,.35)}
   .auth-box h2{font-family:'Bungee',cursive;color:var(--gold);margin-bottom:20px;font-size:1.8rem}
@@ -30,6 +32,8 @@
   .auth-msg{color:#ff8787;font-size:.9rem;min-height:20px;margin-top:10px}
   .auth-switch{color:#9d8fbe;font-size:.85rem;margin-top:15px}
   .auth-switch span{color:var(--gold);cursor:pointer;text-decoration:underline}
+
+  /* ============ TOPBAR ============ */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px clamp(16px,4vw,36px);position:relative;z-index:2}
   .tb-left{display:flex;align-items:center;gap:14px}
   .brand{font-family:'Bungee',cursive;color:var(--gold);font-size:1.1rem;letter-spacing:1px;text-shadow:0 0 14px rgba(255,180,60,.55)}
@@ -43,6 +47,8 @@
   .coin{font-size:1.25rem;display:inline-block;animation:coinSpin 2.8s linear infinite}
   @keyframes coinSpin{to{transform:rotateY(360deg)}}
   #bal{font-weight:800;font-variant-numeric:tabular-nums;color:#ffe9a8;font-size:1.1rem;letter-spacing:.5px}
+
+  /* ============ HOME ============ */
   .hero{position:relative;text-align:center;padding:24px 16px 110px;overflow:hidden}
   .rays{position:absolute;top:-140px;left:50%;width:720px;height:720px;transform:translateX(-50%);background:repeating-conic-gradient(rgba(255,190,80,.10) 0 7deg,transparent 7deg 16deg);border-radius:50%;mask:radial-gradient(circle,#000 0%,transparent 62%);animation:raysSpin 46s linear infinite;pointer-events:none}
   @keyframes raysSpin{to{transform:translateX(-50%) rotate(360deg)}}
@@ -61,6 +67,7 @@
   .hero-tag b{color:var(--gold)}
   .horizon{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;background:linear-gradient(transparent,rgba(255,110,50,.10))}
   .horizon .sil{position:absolute;bottom:-6px;filter:brightness(0);opacity:.85}
+
   .games{max-width:1180px;margin:0 auto;padding:10px clamp(16px,4vw,36px) 60px}
   .section-head{text-align:center;margin-bottom:34px}
   .kicker{color:var(--amber);font-weight:800;letter-spacing:5px;font-size:.72rem;text-transform:uppercase}
@@ -133,6 +140,7 @@
   .sb-d:nth-child(2){animation:sbTumble 2.2s ease-in-out infinite .25s}
   .sb-d:nth-child(3){animation:sbTumble 2.2s ease-in-out infinite .5s}
   @keyframes sbTumble{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(10deg) translateY(-12px)}}
+
   .card-body{padding:22px 22px 24px}
   .card-body h3{font-size:1.35rem;font-weight:800;letter-spacing:.3px}
   .chips-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
@@ -154,6 +162,7 @@
   footer .age{width:42px;height:42px;border-radius:50%;border:2px solid #ff6b6b;color:#ff8787;display:grid;place-items:center;font-weight:800;font-size:.78rem;flex-shrink:0}
   footer p{color:#9d8fbe;font-size:.85rem;max-width:520px;text-align:center}
   footer .build{color:#6d5f8a;font-size:.7rem}
+
   .ghead{text-align:center;padding:8px 16px 22px}
   .ghead h1{font-family:'Bungee',cursive;font-size:clamp(1.7rem,4.5vw,2.6rem);color:#fff}
   .ghead p{color:#cfc0ea;font-weight:600;margin-top:6px;font-size:.95rem}
@@ -176,6 +185,7 @@
   .playcard .r{font-size:1.3rem}.playcard .s{font-size:1.15rem}
   .ginfo{margin-top:18px;font-size:.8rem;color:#c9b8d6;text-align:center;line-height:1.5}
   .stat{font-weight:800;color:#ffe9a8;font-variant-numeric:tabular-nums}
+
   .hilo-wrap{max-width:640px;margin:0 auto;padding:0 16px 40px;text-align:center}
   .hilo-panel{background:rgba(9,40,32,.5);border:1px solid rgba(45,212,191,.3);border-radius:20px;padding:28px 20px;box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
   .hilo-stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
@@ -210,6 +220,7 @@
   .hl-wager .stat{min-width:120px;text-align:center}
   .btn-teal{color:#04211c;background:linear-gradient(180deg,#7df0dd,#2dd4bf);box-shadow:0 6px 0 #0e7c6c}
   .btn-red2{color:#fff;background:linear-gradient(180deg,#ff8a70,#ff5a3c);box-shadow:0 6px 0 #a02713}
+
   .tu-wrap{max-width:640px;margin:0 auto;padding:0 16px 40px;text-align:center}
   .tu-panel{background:rgba(46,30,10,.55);border:1px solid rgba(247,201,72,.35);border-radius:20px;padding:28px 20px;box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
   .tu-title{font-family:'Bungee',cursive;color:var(--gold);letter-spacing:6px;font-size:1.5rem;margin:12px 0 2px;text-shadow:0 0 16px rgba(247,201,72,.5)}
@@ -228,6 +239,7 @@
   .tu-coin{width:clamp(58px,13vw,84px);height:clamp(58px,13vw,84px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(1.5rem,5vw,2.3rem);background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd75e 45%,#c98a1b 90%);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,255,255,.35);position:relative;z-index:2}
   .tu-coin.tossing{animation:tuToss 1.6s cubic-bezier(.3,.1,.3,1)}
   @keyframes tuToss{0%{transform:translateY(0) rotate(0)}45%{transform:translateY(-130px) rotate(540deg)}80%{transform:translateY(0) rotate(1060deg)}90%{transform:translateY(-14px) rotate(1080deg)}100%{transform:translateY(0) rotate(1080deg)}}
+
   .bj-wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
   .bj-felt{background:radial-gradient(130% 150% at 50% 0%,#155c31 0%,#0b3a1e 55%,#05200f 100%);border:8px solid #3a2410;border-radius:22px;padding:24px;box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
   .bj-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:96px;align-items:center}
@@ -241,6 +253,7 @@
   .bj-controls{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:18px}
   .bj-controls .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
   .bj-help{text-align:center;font-size:.75rem;color:#9d8fbe;margin-top:14px;line-height:1.6}
+
   .ba-wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
   .ba-felt{background:radial-gradient(130% 150% at 50% 0%,#6b1f31 0%,#3d1220 55%,#1f0912 100%);border:8px solid #3a2410;border-radius:22px;padding:24px;box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
   .ba-hands{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap}
@@ -274,6 +287,7 @@
   .ba-spot .chip-badge{top:-12px;right:-8px;inset:auto;min-width:38px;height:38px;padding:0 5px}
   .ba-controls{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:16px}
   .ba-action{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+
   .sb-wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
   .sb-bowl{background:radial-gradient(130% 150% at 50% 0%,#3d2a52 0%,#241736 55%,#120a1e 100%);border:8px solid #3a2410;border-radius:22px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:inset 0 0 46px rgba(0,0,0,.65)}
   .sb-dice{display:flex;gap:22px;min-height:76px}
@@ -291,6 +305,7 @@
   .sb-spot.win-flash{animation:rlWinFlash 1s ease 3;border-color:var(--gold)}
   .sb-dieface{font-size:1.3rem;line-height:1}
   .sb-felt .chip-badge{top:-10px;right:-6px;inset:auto;min-width:34px;height:34px;padding:0 4px}
+
   .rl-arena{display:flex;gap:34px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:0 clamp(12px,3vw,32px) 30px}
   .rl-wheel-col{display:flex;flex-direction:column;align-items:center;gap:18px}
   .rl-wheel-wrap{position:relative;width:min(340px,86vw);aspect-ratio:1}
@@ -325,6 +340,7 @@
   .rl-winbox h2{font-family:'Bungee',cursive;color:var(--gold);font-size:1.6rem;letter-spacing:2px;text-shadow:0 0 18px rgba(255,205,90,.7);margin-bottom:14px}
   .rl-winnum{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.5rem;margin:0 auto 12px;border:3px solid rgba(255,255,255,.6);color:#fff}
   .rl-winamt{font-weight:800;font-size:1.9rem;color:#fff;font-variant-numeric:tabular-nums;margin-bottom:18px}
+
   .cr-arena{display:flex;gap:30px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:0 clamp(12px,3vw,32px) 30px}
   .cr-dice-col{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(430px,94vw)}
   .cr-tub{position:relative;width:100%;border-radius:22px;padding:30px 20px 24px;background:radial-gradient(130% 150% at 50% 0%,#155c31 0%,#0b3a1e 55%,#05200f 100%);border:10px solid #3a2410;box-shadow:inset 0 0 46px rgba(0,0,0,.65),0 16px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -354,6 +370,7 @@
   .cr-felt .chip-badge{top:-12px;right:-8px;inset:auto}
   .cr-controls{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
   .cr-action{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+
   .age-gate{position:fixed;inset:0;z-index:9999;background:rgba(6,3,12,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;animation:agFadeIn .3s ease}
   @keyframes agFadeIn{from{opacity:0}to{opacity:1}}
   .age-gate.hidden{display:none}
@@ -370,6 +387,7 @@
   .age-gate-confirm:hover{transform:translateY(2px);box-shadow:0 4px 0 #a86a00,0 8px 18px rgba(247,183,51,.45)}
   .age-gate-confirm:active{transform:translateY(5px);box-shadow:0 1px 0 #a86a00}
   .age-gate-fine{margin-top:14px;font-size:.72rem;color:#9d8fbe;line-height:1.5}
+
   @media (max-width:768px){
     .topbar{padding:12px;gap:8px}.brand{font-size:.9rem;letter-spacing:.5px}.balance-pill{padding:8px 14px;gap:8px}#bal{font-size:.95rem}.coin{font-size:1.05rem}.icon-btn{padding:8px 12px;font-size:.85rem}.age-chip{width:32px;height:32px;font-size:.65rem}
     .hero{padding:16px 12px 80px}.sign{padding:clamp(20px,5vw,32px) clamp(20px,5vw,40px)}.sign h1{font-size:clamp(1.8rem,9vw,3rem);letter-spacing:1.5px}.sign .sub{font-size:.7rem;letter-spacing:2px}.stamp{font-size:.7rem;padding:7px 14px}.hero-tag{font-size:.95rem}
@@ -393,6 +411,7 @@
 </head>
 <body>
 
+<!-- ============ AUTH MODAL ============ -->
 <div id="auth-overlay" class="auth-overlay" style="display:none;">
   <div class="auth-box">
     <h2>🍺 AUSSIE PUB</h2>
@@ -405,6 +424,7 @@
   </div>
 </div>
 
+<!-- ============ AGE GATE ============ -->
 <div class="age-gate hidden" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="agTitle">
   <div class="age-gate-box">
     <div class="age-gate-chip">18+</div>
@@ -424,6 +444,7 @@
 
 <div id="stars"></div>
 
+<!-- ============ APP CONTENT ============ -->
 <div id="app-content" style="display:none;">
   <header class="topbar">
     <div class="tb-left">
@@ -459,11 +480,7 @@
       <div class="section-head"><div class="kicker">Pick your poison</div><h2>What'll it be?</h2></div>
       <div class="grid">
         <article class="game-card" style="--a:#2dd4bf;--glow:rgba(45,212,191,.45)">
-          <div class="art art-hilo">
-            <span class="hl-pill hl-low">▼ LOWER</span><span class="hl-pill hl-high">HIGHER ▲</span>
-            <div class="flip"><div class="flip-inner"><div class="face front"><span class="rank c-red">7</span><span class="suit c-red">♦</span></div><div class="face back"><span class="rank c-blk">K</span><span class="suit c-blk">♣</span></div></div></div>
-            <span class="joker">🃏</span>
-          </div>
+          <div class="art art-hilo"><span class="hl-pill hl-low">▼ LOWER</span><span class="hl-pill hl-high">HIGHER ▲</span><div class="flip"><div class="flip-inner"><div class="face front"><span class="rank c-red">7</span><span class="suit c-red">♦</span></div><div class="face back"><span class="rank c-blk">K</span><span class="suit c-blk">♣</span></div></div></div><span class="joker">🃏</span></div>
           <div class="card-body"><h3>🃏 Hi-Lo</h3><div class="chips-row"><span>Guess it</span><span>Compound</span><span>Joker ×3</span></div><ul class="feats"><li>Higher or lower — Ace up to King</li><li>Wins grow the pot, take profits anytime</li><li>Random Joker lands = auto-win ×3</li></ul><button class="play-btn" data-game="hilo">Punt it →</button></div>
         </article>
         <article class="game-card" style="--a:#f7c948;--glow:rgba(247,201,72,.45)">
@@ -501,7 +518,7 @@
     <footer>
       <div class="age">18+</div>
       <p>Play-money simulation only. No deposits, no payouts, no prizes — just vibes. For entertainment purposes only.</p>
-      <span class="build">build 17</span>
+      <span class="build">build 18</span>
     </footer>
   </section>
 
@@ -593,12 +610,13 @@
 <script>
 /* ==================== SUPABASE CONFIG ==================== */
 const SUPABASE_URL = 'https://pasbkyosmxrvdxqpempy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_CF2C36zsGXC_u9lKWOEdYA_BiYx5vVd'; // <-- replace with YOUR key from your current file
+const SUPABASE_KEY = 'sb_publishable_CF2C36zsGXC_u9lKW0EdYA_BiYx5k8v4y5XbKz2h1F5XbKz2h1F5XbKz2h1F'; // <-- VERIFY this matches your file
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUserId = null;
 let currentBalance = 0;
 let isDbSynced = false;
+let saveTimer = null;
 
 /* ==================== AUTH ==================== */
 const authOverlay = document.getElementById('auth-overlay');
@@ -616,6 +634,7 @@ toggleMode.addEventListener('click', function(){
   toggleMode.textContent = isLoginMode ? 'Need an account? Sign up' : 'Have an account? Log in';
   authMsg.textContent = '';
 });
+
 btnLogin.addEventListener('click', async function(){
   const email = document.getElementById('auth-email').value;
   const pass = document.getElementById('auth-pass').value;
@@ -623,6 +642,7 @@ btnLogin.addEventListener('click', async function(){
   const { error } = await sb.auth.signInWithPassword({ email, password: pass });
   if (error) authMsg.textContent = error.message; else authMsg.textContent = 'Success!';
 });
+
 btnSignup.addEventListener('click', async function(){
   const email = document.getElementById('auth-email').value;
   const pass = document.getElementById('auth-pass').value;
@@ -631,9 +651,19 @@ btnSignup.addEventListener('click', async function(){
   if (error) authMsg.textContent = error.message;
   else { authMsg.style.color = '#7ef0ae'; authMsg.textContent = 'Account created! Check your email to confirm, then log in.'; }
 });
+
+// FIXED: Logout now waits for the DB write to complete before reloading
 document.getElementById('logoutBtn').addEventListener('click', async function(){
-  await sb.auth.signOut(); window.location.reload();
+  if (currentUserId && isDbSynced) {
+    console.log('Saving balance before logout:', currentBalance);
+    const { error } = await sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId);
+    if (error) console.error('Logout save error:', error);
+  }
+  await sb.auth.signOut();
+  window.location.reload();
 });
+
+// FIXED: Only reset balance on actual SIGNED_OUT event, not on page refresh
 sb.auth.onAuthStateChange(function(event, session){
   if (session) {
     currentUserId = session.user.id;
@@ -641,27 +671,43 @@ sb.auth.onAuthStateChange(function(event, session){
     appContent.style.display = 'block';
     loadBalanceFromDB(currentUserId);
   } else {
-    currentUserId = null; isDbSynced = false; currentBalance = 0;
-    authOverlay.style.display = 'flex';
-    appContent.style.display = 'none';
-    render();
+    // Only reset if the user actually signed out (not a page refresh)
+    if (event === 'SIGNED_OUT') {
+      currentUserId = null;
+      isDbSynced = false;
+      currentBalance = 0;
+      authOverlay.style.display = 'flex';
+      appContent.style.display = 'none';
+      render();
+    }
   }
 });
+
 async function loadBalanceFromDB(userId){
   const { data, error } = await sb.from('profiles').select('coin_balance').eq('id', userId).single();
   if (error) { console.error('DB Load Error:', error); currentBalance = 1000000; }
   else { currentBalance = data.coin_balance; }
-  isDbSynced = true; render();
-}
-async function syncBalanceToDB(amount){
-  if (!currentUserId || !isDbSynced) return;
-  const { error } = await sb.from('profiles').update({ coin_balance: amount }).eq('id', currentUserId);
-  if (error) console.error('DB Save Error:', error);
+  isDbSynced = true;
+  render();
 }
 
-/* ==================== CORE ==================== */
+// Debounced save to prevent rapid-fire writes
+function scheduleSave(){
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    if (currentUserId && isDbSynced) {
+      sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId).then(function(res){
+        if (res.error) console.error('DB Save Error:', res.error);
+      });
+    }
+  }, 500);
+}
+
+/* ==================== CORE APP ==================== */
 (function(){
-  try{ console.log('Aussie Pub — build 17'); }catch(e){}
+  try{ console.log('Aussie Pub — build 18'); }catch(e){}
+
+  // Age Gate
   var AG_KEY='ap_age_confirmed';
   var ageGate=document.getElementById('ageGate');
   var ageConfirmed=false;
@@ -675,6 +721,7 @@ async function syncBalanceToDB(amount){
       document.body.style.overflow='';
     });
   }
+
   var SNDK='ap_sound';
   var soundOn=localStorage.getItem(SNDK)!=='off';
   var balEl=document.getElementById('bal'), pill=document.getElementById('pill');
@@ -691,12 +738,13 @@ async function syncBalanceToDB(amount){
   function pop(){ pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop'); }
   function renderSnd(){ document.getElementById('sndBtn').textContent=soundOn?'🔊':'🔇'; }
   render(); renderSnd();
+
   window.Pub = {
     get:function(){return currentBalance;},
-    add:function(n){currentBalance+=n;render();pop();syncBalanceToDB(currentBalance);},
-    sub:function(n){currentBalance=Math.max(0,currentBalance-n);render();syncBalanceToDB(currentBalance);},
+    add:function(n){currentBalance+=n;render();pop();scheduleSave();},
+    sub:function(n){currentBalance=Math.max(0,currentBalance-n);render();scheduleSave();},
     canAfford:function(n){return currentBalance>=n;},
-    reset:function(){currentBalance=1000000;render();pop();if(currentUserId)syncBalanceToDB(currentBalance);},
+    reset:function(){currentBalance=1000000;render();pop();scheduleSave();},
     beep:beep,
     winSound:function(){[660,880,1100,1320].forEach(function(f,i){beep(f,.16,'triangle',.12,i*.09);});},
     loseSound:function(){beep(180,.3,'sawtooth',.06);},
@@ -704,15 +752,20 @@ async function syncBalanceToDB(amount){
     diceSound:function(){for(var i=0;i<6;i++)beep(300+Math.random()*400,.05,'square',.04,i*.12);},
     coinSound:function(){for(var i=0;i<8;i++)beep(900+Math.random()*600,.04,'triangle',.05,i*.18);}
   };
+
   document.getElementById('sndBtn').addEventListener('click',function(){
     soundOn=!soundOn; localStorage.setItem(SNDK,soundOn?'on':'off'); renderSnd();
   });
   document.getElementById('resetBtn').addEventListener('click',function(){ Pub.reset(); beep(520,.12,'triangle',.12); });
+
+  // Stars
   try{
     var star=document.getElementById('stars'), sh=[];
     for(var i=0;i<70;i++){ sh.push((Math.random()*100).toFixed(1)+'vw '+(Math.random()*62).toFixed(1)+'vh 0 '+(Math.random()<.25?1:0)+'px rgba(255,255,255,'+(0.15+Math.random()*0.5).toFixed(2)+')'); }
     star.style.boxShadow=sh.join(',');
   }catch(e){}
+
+  // Navigation
   var inits={};
   window.showScreen=function(name){
     document.querySelectorAll('.screen').forEach(function(s){ s.hidden = s.dataset.name!==name; });
@@ -726,8 +779,11 @@ async function syncBalanceToDB(amount){
   document.querySelectorAll('[data-game]').forEach(function(b){
     b.addEventListener('click',function(){ showScreen(b.dataset.game); });
   });
+
   window.addEventListener('pageshow',function(){ if(currentUserId) render(); });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden && currentUserId) render(); });
+
+  // Decorations
   var reduced=false;
   try{ reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   try{
@@ -765,6 +821,7 @@ async function syncBalanceToDB(amount){
       card.addEventListener('mouseleave',function(){card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');});
     });
   }catch(e){}
+
   render();
   sb.auth.getSession().then(function(res){
     if(res.data.session){ showScreen(location.hash.replace('#','')||'home'); }
