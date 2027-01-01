@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="ap-build" content="23">
+<meta name="ap-build" content="24">
 <title>Aussie Pub — Play-Money Casino</title>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -457,7 +457,7 @@
   .sb-dieface{font-size:1.3rem;line-height:1}
   .sb-felt .chip-badge{top:-10px;right:-6px;inset:auto;min-width:34px;height:34px;padding:0 4px}
 
-  /* ============ ROULETTE (ENLARGED WHEEL) ============ */
+  /* ============ ROULETTE ============ */
   .rl-arena{display:flex;gap:34px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:0 clamp(12px,3vw,32px) 30px}
   .rl-wheel-col{display:flex;flex-direction:column;align-items:center;gap:18px}
   .rl-wheel-wrap{position:relative;width:min(450px,92vw);aspect-ratio:1}
@@ -507,7 +507,7 @@
     margin:0 auto 12px;border:3px solid rgba(255,255,255,.6);color:#fff}
   .rl-winamt{font-weight:800;font-size:1.9rem;color:#fff;font-variant-numeric:tabular-nums;margin-bottom:18px}
 
-  /* ============ CRAPS (WITH PROP BETS) ============ */
+  /* ============ CRAPS ============ */
   .cr-arena{display:flex;gap:30px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:0 clamp(12px,3vw,32px) 30px}
   .cr-dice-col{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(430px,94vw)}
   .cr-tub{position:relative;width:100%;border-radius:22px;padding:30px 20px 24px;
@@ -875,7 +875,7 @@
     <footer>
       <div class="age">18+</div>
       <p>Play-money simulation only. No deposits, no payouts, no prizes — just vibes. For entertainment purposes only.</p>
-      <span class="build">build 23</span>
+      <span class="build">build 24</span>
     </footer>
   </section>
 
@@ -911,7 +911,7 @@
           Card order: <b>Ace is lowest (1)</b> → 2·3·4·5·6·7·8·9·10 → J → Q → <b>King is highest (13)</b>.<br>
           Wins grow the pot — continue or TAKE PROFITS. MAX bet = your whole balance.<br>
           🃏 JOKER appears randomly and auto-wins ×3. Same card = push (no loss, keep going).<br>
-          Simulation only — no real money.
+          Leaving the table auto-collects your pot. Simulation only — no real money.
         </div>
       </div>
     </div>
@@ -1203,11 +1203,28 @@ let currentBalance = 0;
 let isDbSynced = false;
 let saveTimer = null;
 
-/* GLOBAL UI UPDATERS — must be global so DB callbacks can refresh the pill */
+/* GLOBAL UI UPDATERS */
 var balEl = document.getElementById('bal');
 var pillEl = document.getElementById('pill');
 function render(){ if(balEl) balEl.textContent = currentBalance.toLocaleString('en-AU'); }
 function pop(){ if(pillEl){ pillEl.classList.remove('pop'); void pillEl.offsetWidth; pillEl.classList.add('pop'); } }
+
+/* ==================== SAVE PIPELINE (BUILD 24 HARDENED) ==================== */
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ flushSave(); }, 300);
+}
+function flushSave(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if(!currentUserId || !isDbSynced) return;
+  sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId).then(function(res){
+    if(res.error) console.error('❌ DB SAVE FAILED:', res.error.message);
+    else console.log('✅ Balance saved to DB:', currentBalance);
+  });
+}
+/* Flush on tab hide / close so wins are never lost */
+window.addEventListener('pagehide', flushSave);
+document.addEventListener('visibilitychange', function(){ if(document.hidden) flushSave(); });
 
 /* ==================== AUTH ==================== */
 const authOverlay = document.getElementById('auth-overlay');
@@ -1245,6 +1262,7 @@ btnSignup.addEventListener('click', async function(){
 });
 
 document.getElementById('logoutBtn').addEventListener('click', async function(){
+  flushSave();
   if (currentUserId && isDbSynced) {
     const { error } = await sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId);
     if (error) console.error('Logout save error:', error);
@@ -1269,14 +1287,14 @@ sb.auth.onAuthStateChange(function(event, session){
   }
 });
 
-/* FIXED: if profile row is missing (old accounts / trigger miss), create it with 1M coins */
+/* Loads balance; auto-creates profile with 1M if row missing */
 async function loadBalanceFromDB(userId){
   const { data, error } = await sb.from('profiles').select('coin_balance').eq('id', userId).single();
   if (error) {
-    console.error('DB Load Error:', error);
+    console.error('DB Load Error:', error.message);
     if (error.code === 'PGRST116') {
       const { error: insErr } = await sb.from('profiles').insert({ id: userId, coin_balance: 1000000 });
-      if (insErr) console.error('Profile create error:', insErr);
+      if (insErr) console.error('Profile create error:', insErr.message);
       currentBalance = 1000000;
     } else {
       currentBalance = 1000000;
@@ -1288,22 +1306,9 @@ async function loadBalanceFromDB(userId){
   render();
 }
 
-function scheduleSave(){
- clearTimeout(saveTimer);
- saveTimer = setTimeout(async () => {
-  if (currentUserId && isDbSynced) {
-   const { error } = await sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId);
-   if (error) {
-     console.error('❌ DB SAVE FAILED:', error.message);
-   } else {
-     console.log('✅ Balance saved to DB:', currentBalance);
-   }
-  }
- }, 1000);
-}
 /* ==================== CORE APP ==================== */
 (function(){
-  try{ console.log('Aussie Pub — build 23'); }catch(e){}
+  try{ console.log('Aussie Pub — build 24'); }catch(e){}
 
   /* Age gate */
   var AG_KEY='ap_age_confirmed';
@@ -1361,6 +1366,9 @@ function scheduleSave(){
 
   var inits={};
   window.showScreen=function(name){
+    /* BUILD 24: auto-collect any live Hi-Lo pot before leaving the table, then flush save */
+    try{ if(window.__hiloAutoTake) window.__hiloAutoTake(); }catch(e){}
+    flushSave();
     document.querySelectorAll('.screen').forEach(function(s){ s.hidden = s.dataset.name!==name; });
     document.getElementById('homeBtn').style.visibility = name==='home'?'hidden':'visible';
     try{ if(location.hash.replace('#','')!==name) location.hash=name; }catch(e){}
@@ -1373,7 +1381,6 @@ function scheduleSave(){
     b.addEventListener('click',function(){ showScreen(b.dataset.game); });
   });
   window.addEventListener('pageshow',function(){ if(currentUserId) render(); });
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden && currentUserId) render(); });
 
   var reduced=false;
   try{ reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -1505,6 +1512,16 @@ window.init_hilo=function(){
     cur=drawCard(); renderCard(cur);
     idleMsg();
   }
+  /* BUILD 24: auto-collect pot when player navigates away from Hi-Lo */
+  window.__hiloAutoTake=function(){
+    if(!active) return;
+    var collected=pot;
+    Pub.add(collected);
+    active=false; pot=0; render();
+    take.disabled=true; lockWager(false);
+    msgEl.className='hilo-msg good';
+    msgEl.textContent='💰 Auto-collected '+collected.toLocaleString('en-AU')+' coins when you left the table.';
+  };
   lo.addEventListener('click',function(){ playRound('lo'); });
   hi.addEventListener('click',function(){ playRound('hi'); });
   take.addEventListener('click',function(){
