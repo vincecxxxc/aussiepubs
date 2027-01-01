@@ -1289,16 +1289,18 @@ async function loadBalanceFromDB(userId){
 }
 
 function scheduleSave(){
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(function(){
-    if (currentUserId && isDbSynced) {
-      sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId).then(function(res){
-        if (res.error) console.error('DB Save Error:', res.error);
-      });
-    }
-  }, 400);
+ clearTimeout(saveTimer);
+ saveTimer = setTimeout(async () => {
+  if (currentUserId && isDbSynced) {
+   const { error } = await sb.from('profiles').update({ coin_balance: currentBalance }).eq('id', currentUserId);
+   if (error) {
+     console.error('❌ DB SAVE FAILED:', error.message);
+   } else {
+     console.log('✅ Balance saved to DB:', currentBalance);
+   }
+  }
+ }, 1000);
 }
-
 /* ==================== CORE APP ==================== */
 (function(){
   try{ console.log('Aussie Pub — build 23'); }catch(e){}
