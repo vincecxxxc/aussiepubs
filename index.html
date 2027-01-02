@@ -1388,9 +1388,11 @@ async function loadBalanceFromDB(userId){
   render();
 }
 
-/* ==================== COIN SHOP (PLAN C: VERIFY-ON-RETURN) ==================== */
+/* ==================== COIN SHOP (SELF-HEALING DELIVERY) ==================== */
 (function(){
+  try{ console.log('Coin shop — self-healing delivery active'); }catch(e){}
   var overlay = document.getElementById('shop-overlay');
+  var claiming = false;
   document.getElementById('shopBtn').addEventListener('click', function(){
     overlay.style.display = 'flex';
     Pub.click();
@@ -1406,7 +1408,11 @@ async function loadBalanceFromDB(userId){
       try{
         var res = await sb.functions.invoke('create-checkout', { body: { pack: pack } });
         if (res.error) throw new Error('Checkout service error');
-        if (res.data && res.data.url) { window.location.href = res.data.url; return; }
+        if (res.data && res.data.url) {
+          /* Remember the session BEFORE leaving — claimable later no matter what happens */
+          if (res.data.session_id) localStorage.setItem('ap_pending_checkout', res.data.session_id);
+          window.location.href = res.data.url; return;
+        }
         throw new Error((res.data && res.data.error) || 'No checkout URL returned');
       } catch(e){
         toast('Checkout failed: ' + e.message, false);
@@ -1415,32 +1421,65 @@ async function loadBalanceFromDB(userId){
     });
   });
 
+  /* Claims any paid-but-undelivered purchase. Safe to call repeatedly. */
+  window.claimPending = async function(){
+    var pending = localStorage.getItem('ap_pending_checkout');
+    if(!pending || claiming || !currentUserId) return;
+    claiming = true;
+    var tries = 0, done = false;
+    while(!done && tries < 8){
+      tries++;
+      try{
+        var res = await sb.functions.invoke('verify-purchase', { body: { session_id: pending } });
+        if(res.data && res.data.credited){
+          if(localStorage.getItem('ap_pending_checkout') === pending) localStorage.removeItem('ap_pending_checkout');
+          await loadBalanceFromDB(currentUserId);
+          toast(res.data.coins ? ('🎉 Coins delivered: +' + Number(res.data.coins).toLocaleString('en-AU')) : '🎉 Coins delivered!', true);
+          done = true;
+        } else if(res.data && res.data.reason === 'not paid'){
+          done = true; /* unpaid/cancelled — will re-check on next visit */
+        } else if(res.error){
+          var msg = '';
+          try{ var eb = await res.error.context.json(); msg = (eb && eb.error) || ''; }catch(e){}
+          console.error('verify-purchase error:', msg || res.error);
+          if(msg.indexOf('another user') > -1){
+            if(localStorage.getItem('ap_pending_checkout') === pending) localStorage.removeItem('ap_pending_checkout');
+            done = true;
+          }
+          else if(tries >= 4){ done = true; }
+          else await new Promise(function(r){ setTimeout(r, 2500); });
+        } else {
+          await new Promise(function(r){ setTimeout(r, 2500); });
+        }
+      }catch(e){
+        console.error('verify-purchase error:', e);
+        if(tries >= 4) done = true;
+        else await new Promise(function(r){ setTimeout(r, 2500); });
+      }
+    }
+    claiming = false;
+  };
+
   /* Handles the bounce back from Stripe (?shop=success&session_id=cs_...) */
   window.handleShopReturn = function(){
     var params = new URLSearchParams(location.search);
     var shop = params.get('shop');
-    if(!shop) return;
-    history.replaceState(null, '', location.pathname + location.hash);
-    if(shop === 'cancel'){ toast('Payment cancelled — no coins were charged.', false); return; }
-    if(shop === 'success'){
-      toast('🎉 Payment received! Delivering your coins…', true);
-      var sid = params.get('session_id');
-      var tries = 0;
-      var iv = setInterval(async function(){
-        tries++;
-        var ok = false;
-        if(sid && currentUserId){
-          try{
-            var res = await sb.functions.invoke('verify-purchase', { body: { session_id: sid } });
-            ok = !!(res.data && res.data.credited);
-          }catch(e){ console.error('verify-purchase error:', e); }
-          loadBalanceFromDB(currentUserId);
-        }
-        if(ok || tries >= 8) clearInterval(iv);
-      }, 2500);
+    var sid = params.get('session_id');
+    if(sid) localStorage.setItem('ap_pending_checkout', sid);
+    if(shop){
+      history.replaceState(null, '', location.pathname + location.hash);
+      if(shop === 'cancel') toast('Payment cancelled — no coins were charged.', false);
+      if(shop === 'success') toast('🎉 Payment received! Delivering your coins…', true);
     }
+    window.claimPending();
   };
+
+  /* Also claim on EVERY login / page open with a live session — catches closed-tab payments */
+  sb.auth.onAuthStateChange(function(event, session){
+    if(session){ setTimeout(function(){ window.claimPending(); }, 1200); }
+  });
 })();
+
 
 /* ==================== CORE APP ==================== */
 (function(){
